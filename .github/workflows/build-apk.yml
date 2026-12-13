@@ -9,10 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Zip kibontása
+      - name: Legujabb zip kibontasa
         run: |
-          unzip -q "$(ls *.zip | head -1)" -d ms
+          ZIP=$(git log --name-only --diff-filter=AM --format= -- '*.zip' | grep -m1 '\.zip$')
+          echo "Epitett zip: $ZIP"
+          unzip -q "$ZIP" -d ms
           ROOT=$(dirname "$(find ms -name settings.gradle | head -1)")
           echo "PROJ=$ROOT" >> $GITHUB_ENV
 
